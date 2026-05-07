@@ -5,6 +5,7 @@ import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.common.gameevent.TickEvent;
 import org.polyfrost.example.config.ModConfig;
+import org.polyfrost.example.render.TeamHitboxRenderer;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.event.FMLInitializationEvent;
 import org.polyfrost.example.mixin.EntityLivingBaseAccessor;
@@ -20,6 +21,7 @@ public class Addition {
     @Mod.EventHandler
     public void onInit(FMLInitializationEvent event) {
         MinecraftForge.EVENT_BUS.register(this);
+        MinecraftForge.EVENT_BUS.register(new TeamHitboxRenderer());
         config = new ModConfig();
     }
 
